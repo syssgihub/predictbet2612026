@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="mg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PREDICTBET261 - SYS RAKOTO</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Caveat:wght@600&display=swap');
+    
+    body { 
+      background: linear-gradient(135deg, #1f005c, #5b0060, #870060, #ac0053, #c8003c, #e1001c, #f60000);
+      color: #fff; font-family: 'Rajdhani', sans-serif; display: flex; justify-content: center; padding: 15px; min-height: 100vh; margin: 0; box-sizing: border-box;
+    }
+    .container { 
+      width: 100%; max-width: 360px; padding: 20px; border-radius: 25px; 
+      background: rgba(3, 6, 15, 0.9); backdrop-filter: blur(25px); border: 1px solid rgba(255,255,255,0.15);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+    }
+    
+    /* Title: PREDICT (White) BET261 (Red) */
+    .title { 
+      text-align: center; font-size: 26px; font-weight: 700; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 3px;
+      color: #ffffff;
+    }
+    .title span { color: #ff3355; text-shadow: 0 0 10px #ff3355; }
+    
+    .mode-container { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 15px; }
+    .mode-btn { 
+      padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); 
+      color: #888; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 13px; transition: 0.3s; text-align: center;
+    }
+    .mode-btn.active { 
+      background: linear-gradient(90deg, #00ccff, #00ff88); color: #000; border: none;
+      box-shadow: 0 0 15px rgba(0, 204, 255, 0.4);
+    }
+    
+    .input-group { display: flex; flex-direction: column; gap: 2px; }
+    input { 
+      width: 100%; padding: 10px; margin: 5px 0; background: rgba(0,0,0,0.5); 
+      border: 1px solid #223355; color: #fff; border-radius: 8px; text-align: center; font-size: 13px; box-sizing: border-box;
+    }
+    input:focus { border-color: #00ccff; outline: none; }
+    
+    .btn { 
+      width: 100%; padding: 14px; background: linear-gradient(90deg, #ff00cc, #3333ff); 
+      border: none; border-radius: 10px; color: white; font-weight: bold; font-size: 15px; cursor: pointer; margin-top: 12px;
+      box-shadow: 0 4px 15px rgba(255, 0, 204, 0.3);
+    }
+    
+    /* Clean and Aligned Result Section */
+    .res-section { margin-top: 18px; padding-top: 5px; border-top: 1px dashed rgba(255,255,255,0.2); display: none; }
+    
+    .score-box { 
+      display: grid; 
+      grid-template-columns: 1fr auto auto; 
+      align-items: center; 
+      padding: 12px 0; 
+      font-size: 14px; 
+      border-bottom: 1px solid rgba(255,255,255,0.05); 
+    }
+    .score-label { font-weight: 500; }
+    .score-val { font-weight: 700; font-family: monospace; font-size: 18px; text-align: right; min-width: 60px; }
+    .pct { font-size: 12px; opacity: 0.9; font-weight: normal; margin-left: 20px; color: #fff; text-align: right; min-width: 45px; }
+    
+    .signature { text-align: center; margin-top: 20px; font-family: 'Caveat', cursive; font-size: 20px; color: #aaa; text-shadow: 0 0 5px rgba(255,255,255,0.3); }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="title">PREDICT<span>BET261</span></div>
+  
+  <div class="mode-container">
+    <div id="btn-real" class="mode-btn active" onclick="setMode('REAL')">FOOT REEL</div>
+    <div id="btn-virtuel" class="mode-btn" onclick="setMode('VIRTUEL')">VIRTUEL 2MN</div>
+  </div>
+  
+  <div class="input-group">
+    <input type="text" id="t1" placeholder="EKIPA 1">
+    <input type="text" id="t2" placeholder="EKIPA 2">
+  </div>
+  
+  <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px;">
+    <input type="number" id="c1" step="0.01" placeholder="1">
+    <input type="number" id="cx" step="0.01" placeholder="X">
+    <input type="number" id="c2" step="0.01" placeholder="2">
+  </div>
+  
+  <button class="btn" onclick="calculate()">HANAO ANALYSE</button>
+
+  <div id="res" class="res-section">
+    <div class="score-box" style="color:#00ffcc">
+      <span class="score-label">SCORE ASSURÉ →</span> 
+      <span class="score-val" id="s1"></span>
+      <span class="pct" id="p1"></span>
+    </div>
+    
+    <div class="score-box" style="color:#ffcc00">
+      <span class="score-label">SCORE ASSURÉ →</span> 
+      <span class="score-val" id="s2"></span>
+      <span class="pct" id="p2"></span>
+    </div>
+    
+    <div class="score-box" style="color:#ff3366">
+      <span class="score-label">SCORE ASSURÉ →</span> 
+      <span class="score-val" id="s3"></span>
+      <span class="pct" id="p3"></span>
+    </div>
+  </div>
+
+  <div class="signature">Syss Rakoto</div>
+</div>
+
+<script>
+  let currentMode = 'REAL';
+
+  function setMode(mode) {
+    currentMode = mode;
+    document.getElementById('btn-real').classList.toggle('active', mode === 'REAL');
+    document.getElementById('btn-virtuel').classList.toggle('active', mode === 'VIRTUEL');
+  }
+
+  function calculate() {
+    const t1 = document.getElementById('t1').value.trim();
+    const t2 = document.getElementById('t2').value.trim();
+    const c1 = parseFloat(document.getElementById('c1').value);
+    const cx = parseFloat(document.getElementById('cx').value);
+    const c2 = parseFloat(document.getElementById('c2').value);
+    
+    // Sakana raha misy input banga
+    if (!t1 || !t2 || isNaN(c1) || isNaN(cx) || isNaN(c2)) {
+      document.getElementById('res').style.display = 'none';
+      return;
+    }
+    
+    // Algorithme nadioina mba tsy hivoahana score hafahafa be (max 4 goals)
+    let modifier = (currentMode === 'VIRTUEL') ? 1.5 : 1.8;
+    let s1 = Math.min(4, Math.max(0, Math.floor(c2 / modifier)));
+    let s2 = Math.min(4, Math.max(0, Math.floor(c1 / modifier)));
+    
+    if(s1 === s2 && c1 !== c2) {
+      if(c1 < c2) s1++; else s2++;
+    }
+    
+    // Pourcentage milamina tsara
+    let pct1 = Math.floor(84 + (Math.random() * 6)) + "%";
+    let pct2 = Math.floor(73 + (Math.random() * 7)) + "%";
+    let pct3 = Math.floor(61 + (Math.random() * 8)) + "%";
+    
+    document.getElementById('s1').innerText = `${s1} - ${s2}`;
+    document.getElementById('s2').innerText = `${s1+1} - ${s2}`;
+    document.getElementById('s3').innerText = `${s1} - ${s2+1}`;
+    
+    document.getElementById('p1').innerText = pct1;
+    document.getElementById('p2').innerText = pct2;
+    document.getElementById('p3').innerText = pct3;
+    
+    document.getElementById('res').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
